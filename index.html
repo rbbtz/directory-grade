@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Directory grade</title>
+<meta name="description" content="Scores a health plan's doctor directory the way Medicare proposes to, and says which listings to check first.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23053b45'/%3E%3Ctext x='16' y='24' font-family='Arial' font-weight='900' font-size='22' text-anchor='middle' fill='%23ff8a4c'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@800&family=Figtree:wght@400;600&display=swap">
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<header>
+  <div class="wrap two">
+    <div>
+      <p class="name">Directory grade</p>
+      <h1 id="headline"></h1>
+      <p class="sub" id="sub"></p>
+    </div>
+    <div class="grade" aria-live="polite"><b id="letter"></b><span id="points"></span></div>
+  </div>
+</header>
+<main class="wrap">
+  <section>
+    <h2>Set how much of the directory is right</h2>
+    <p>Starting in 2028, Medicare Advantage plans would have to score their own directories. This uses the formula in the October 2026 proposal. It is not final and may change.</p>
+    <div class="sets" id="sets"></div>
+    <p class="use" id="use"></p>
+  </section>
+  <section>
+    <h2 id="gaphead"></h2>
+    <p id="gaptext"></p>
+    <div class="tabs" id="tabs" role="group" aria-label="Group by"></div>
+    <div id="bars"></div>
+    <p class="small">Share of clinicians whose Medicare listing and registry entry have no ZIP code in common. A mismatch means the two lists disagree. It does not say which one is wrong.</p>
+  </section>
+  <section>
+    <h2>Who to call first</h2>
+    <p>A plan cannot call every office. This puts the listings with the most in doubt at the top, using the proposal's weights.</p>
+    <p class="calls"><label for="calls">Calls you can make <span id="callsn"></span></label><input type="range" id="calls" min="0" max="60" value="15"></p>
+    <p class="use" id="covered"></p>
+    <ol id="list"></ol>
+    <p class="acts"><label>Load results from the checker <input type="file" id="file" accept=".json"></label></p>
+    <p class="small" id="said" role="status">These 60 listings are invented. The project includes a script that checks a real directory against the registry.</p>
+  </section>
+  <footer>
+    <p>Formula: <a href="https://public-inspection.federalregister.gov/2026-21420.pdf">CMS-4214-P</a>, proposed § 422.123(d). Listings: the CMS <a href="https://data.cms.gov/provider-data/dataset/mj5m-pzi6">Doctors and Clinicians file</a> of December 4, 2026 and the <a href="https://download.cms.gov/nppes/NPI_Files.html">NPPES registry file</a> of December 13, 2026. Only totals are shown here. No clinician is named.</p>
+    <p>An independent portfolio project by <a href="https://github.com/rbbtz">Rob Betz</a>. It is not connected to Medicare or any health plan.</p>
+  </footer>
+</main>
+<script src="data/agreement.js"></script>
+<script src="data/sample.js"></script>
+<script src="src/grade.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>
