@@ -1,0 +1,36 @@
+:root { --bg: #fff; --ink: #04262d; --soft: #48636a; --teal: #053b45; --orange: #ff8a4c; --pale: #e3eff0; color-scheme: light; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--bg); color: var(--ink); overflow-x: clip; }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0; }
+a { color: inherit; }
+button, select, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+[hidden] { display: none !important; }
+.wrap { max-width: 1200px; margin: 0 auto; padding-inline: clamp(16px, 4vw, 40px); }
+body { font: 400 17px/1.5 Figtree, system-ui, sans-serif; }
+h1, h2, .grade b, .pc { font-family: Gabarito, Figtree, sans-serif; font-weight: 800; }
+:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+header { background: var(--teal); color: #fff; overflow: hidden; }
+.two { display: grid; grid-template-columns: 1.7fr 1fr; gap: 30px; align-items: stretch; }
+.two > div:first-child { padding: 20px 0 40px; }
+.name { font-weight: 600; }
+h1 { font-size: clamp(32px, 4.9vw, 58px); line-height: 1.04; letter-spacing: -.01em; margin: 26px 0 16px; text-wrap: balance; }
+.sub { max-width: 52ch; }
+.grade { background: var(--orange); color: var(--teal); display: flex; flex-direction: column; justify-content: center; align-items: center; margin-right: calc(-1 * clamp(16px, 4vw, 40px)); padding: 20px; }
+.grade { position: relative; } .grade::after { content: ""; position: absolute; left: 100%; top: 0; bottom: 0; width: 50vw; background: var(--orange); }
+.grade b { font-size: clamp(150px, 25vw, 310px); line-height: .82; } .grade span { font-weight: 600; margin-top: 14px; }
+section { padding-top: 42px; } section > p { max-width: 70ch; }
+h2 { font-size: clamp(26px, 3.2vw, 36px); line-height: 1.1; margin-bottom: 8px; text-wrap: balance; }
+.sets { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 6px 40px; margin-top: 18px; }
+label { font-weight: 600; } .sets label, .calls label { display: flex; justify-content: space-between; gap: 12px; } .sets small { font-weight: 400; color: var(--soft); font-size: 14px; }
+input[type=range] { width: 100%; height: 44px; accent-color: var(--teal); display: block; }
+.use { background: var(--pale); padding: 14px 18px; margin-top: 14px; max-width: none; }
+.tabs { display: flex; gap: 4px; margin: 16px 0 10px; } .tabs button { min-height: 44px; border: 0; background: var(--pale); padding: 0 18px; font-weight: 600; } .tabs button[aria-pressed=true] { background: var(--teal); color: #fff; }
+.bar { display: grid; grid-template-columns: minmax(8em, 15em) 1fr 3.4em; gap: 12px; align-items: center; padding: 4px 0; line-height: 1.2; } .bar i { display: block; height: 24px; background: var(--teal); } .bar.hot i { background: var(--orange); } .bar b { text-align: right; font-variant-numeric: tabular-nums; }
+.small { font-size: 14px; color: var(--soft); margin-top: 10px; }
+#list { list-style: none; margin-top: 14px; columns: 2; column-gap: 40px; } #list li { break-inside: avoid; border-top: 1px solid #c4d5d7; padding: 10px 0 10px 14px; box-shadow: inset 5px 0 #c4d5d7; margin-bottom: 4px; } #list li.on { box-shadow: inset 5px 0 var(--orange); } #list li:not(.on) { color: var(--soft); }
+#list strong { display: block; } #list span { font-size: 15px; display: block; line-height: 1.35; }
+.calls { margin-top: 16px; } .acts { margin-top: 16px; } .acts input { display: block; margin-top: 6px; font-weight: 400; max-width: 100%; }
+footer { border-top: 2px solid var(--teal); margin-top: 48px; padding: 16px 0 44px; font-size: 14px; color: var(--soft); } footer p { max-width: 90ch; margin-bottom: 8px; }
+@media (max-width: 760px) { .two { grid-template-columns: 1fr; gap: 0; } .two > div:first-child { padding-bottom: 24px; } .grade { flex-direction: row; gap: 18px; margin: 0 -16px; padding: 14px; } .grade { position: relative; } .grade::after { content: ""; position: absolute; left: 100%; top: 0; bottom: 0; width: 50vw; background: var(--orange); }
+.grade b { font-size: 110px; } .grade span { margin: 0; } #list { columns: 1; } .bar { grid-template-columns: 8.6em 1fr 2.8em; gap: 8px; font-size: 15px; } }
