@@ -44,7 +44,7 @@
     $('book').innerHTML = book.map((l, i) => `<div class="${good.has(i) ? 'ok' : ''}${bad[i].has('network') ? ' out' : ''}"><b>${l.name}</b>${cut(bad[i].has('specialty'), l.kind, 'kind')}${cut(bad[i].has('address'), l.street, 'street')}${cut(bad[i].has('phone'), l.phone, 'phone')}${bad[i].has('accepting') ? '<em>full</em>' : ''}</div>`).join('');
   }
   $('sets').innerHTML = PARTS.map((p) => `<div><label for="g-${p.id}"><span>${p.name} <small>${+(p.weight * 100).toFixed(1)} points</small></span><span id="n-${p.id}">${Math.round(share[p.id] * 100)}%</span></label><input type="range" id="g-${p.id}" data-p="${p.id}" min="0" max="100" value="${share[p.id] * 100}"></div>`).join('');
-  $('sets').oninput = (e) => { const p = e.target.dataset.p; share[p] = e.target.value / 100; $(`n-${p}`).textContent = `${e.target.value}%`; grade(); };
+  $('sets').oninput = (e) => { const p = e.target.dataset.p; share[p] = e.target.value / 100; $(`n-${p}`).textContent = `${e.target.value}%`; grade(); sure(); };
 
   const [all, zip, , none, states] = A.total;
   $('gaphead').textContent = `Two federal lists disagree on where ${num(Math.round(zip / 1000) * 1000)} clinicians work`;
@@ -73,5 +73,28 @@
     try { const data = JSON.parse(await f.text()); if (!Array.isArray(data) || !data.every((r) => r.id && Array.isArray(r.reasons))) throw new Error(); results = order(data); calls(); $('said').textContent = `Showing ${results.length} listings from ${f.name}.`; }
     catch { $('said').textContent = 'That file did not come from the checker script.'; }
   };
-  grade(); bars(); calls();
+  const an = (l) => `${'AEF'.includes(l) ? 'an' : 'a'} ${l}`;
+  function sure() {
+    const n = +$('checks').value, r = Audit.range(share, n), s = score(share), need = Audit.enough(share), all = [...'ABCDEF'].filter((l) => l >= r.letters[1] && l <= r.letters[0]);
+    $('checksn').textContent = num(n);
+    $('sure').textContent = all.length === 1 ? `${num(n)} checks are enough. The grade is ${an(all[0])} either way.` : `With ${num(n)} checks the true score is likely between ${Math.round(r.low)} and ${Math.round(r.high)}. That could be ${all.length === 2 ? `${an(all[0])} or ${an(all[1])}` : `anything from ${an(all[0])} to ${an(all[all.length - 1])}`}. ${need ? `It takes about ${num(need)} checks to be sure of the letter.` : 'The score sits so close to a cutoff that no reasonable number of checks would settle it.'}`;
+    $('scale').innerHTML = [['F', 0, 50], ['E', 50, 60], ['D', 60, 70], ['C', 70, 80], ['B', 80, 90], ['A', 90, 100]].map(([l, a, b]) => `<span style="left:${a}%;width:${b - a}%">${l}</span>`).join('') + `<i style="left:${r.low}%;width:${Math.max(0.6, r.high - r.low)}%"></i><b style="left:${s.raw}%"></b>`;
+    $('scale').setAttribute('aria-label', `Score ${s.rounded}, likely between ${Math.round(r.low)} and ${Math.round(r.high)}.`);
+  }
+  $('checks').oninput = () => { sure(); if (mine) check(); };
+
+  let mine = null, drawn = null, problems = [];
+  function check() {
+    problems = Audit.clean(mine); drawn = Audit.sample(mine, +$('checks').value, 2028);
+    const by = new Map(); for (const p of problems) for (const w of p.why) { const k = w.replace(/row \d+/, 'an earlier row').replace(/^\d+ different/, 'Many different').replace(/Last checked \d+ days ago\. The limit is 90/, 'Last checked more than 90 days ago'); if (!by.has(k)) by.set(k, []); by.get(k).push(p.row); }
+    $('found').innerHTML = `<p class="answer">${problems.length ? `${num(problems.length)} of ${num(mine.length)} listings need a fix before anyone picks up a phone.` : `All ${num(mine.length)} listings pass the desk check.`}</p><ul>${[...by].sort((a, b) => b[1].length - a[1].length).map(([w, l]) => `<li><b>${num(l.length)}</b><span>${esc(w)}.<small>Rows ${l.slice(0, 8).join(', ')}${l.length > 8 ? ` and ${num(l.length - 8)} more` : ''}</small></span></li>`).join('')}</ul><p>The sample holds ${num(drawn.picked.length)} listings: ${num(drawn.mental)} in mental health and substance use care and ${num(drawn.other)} in everything else.${drawn.short ? ` The directory is ${num(drawn.short)} short of the size you chose.` : ''}</p>`;
+    $('draws').hidden = false; $('saveclean').hidden = !problems.length;
+  }
+  const open2 = (text, name) => { mine = Audit.read(text); if (!mine.length) throw new Error('No listings found.'); check(); $('minesaid').textContent = `${num(mine.length)} listings read from ${name}.`; };
+  $('mine').onchange = async (e) => { const f = e.target.files[0]; if (!f) return; try { open2(await f.text(), f.name); } catch (err) { $('minesaid').textContent = err.message; } e.target.value = ''; };
+  $('try').onclick = () => open2(DIRECTORY, 'the example');
+  const saveCsv = (rows, name) => { const q = (v) => { const s = String(v ?? ''), t = /^[=+@-]/.test(s) ? `'${s}` : s; return /[",\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t; }, a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([rows.map((r) => r.map(q).join(',')).join('\r\n')], { type: 'text/csv' })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); };
+  $('savesample').onclick = () => saveCsv([['Row', 'NPI', 'Provider', 'Specialty', 'Address', 'Phone', ...PARTS.map((p) => `${p.name} right? (yes or no)`)], ...drawn.picked.map((l) => [l.row, l.npi, l.name, l.specialty, l.address, l.phone, ...PARTS.map(() => '')])], 'directory-sample.csv');
+  $('saveclean').onclick = () => saveCsv([['Row', 'NPI', 'Provider', 'What to fix'], ...problems.map((l) => [l.row, l.npi, l.name, l.why.join('; ')])], 'directory-fixes.csv');
+  grade(); bars(); calls(); sure();
 }
