@@ -3,45 +3,52 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Directory grade</title>
+<title>Directory Grade</title>
 <meta name="description" content="Scores a health plan's doctor directory the way Medicare proposes to, and says which listings to check first.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23053b45'/%3E%3Ctext x='16' y='24' font-family='Arial' font-weight='900' font-size='22' text-anchor='middle' fill='%23ff8a4c'%3EA%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@800&family=Figtree:wght@400;600&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffd92e'/%3E%3Cpath d='M5 8h22M5 16h22M5 24h22' stroke='%23000' stroke-width='3'/%3E%3Cpath d='M3 18l26-5' stroke='%231d3fc4' stroke-width='3.5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;900&family=Archivo+Narrow:wght@400;700&display=swap">
 <link rel="stylesheet" href="src/style.css">
 </head>
 <body>
-<header>
-  <div class="wrap two">
-    <div>
-      <p class="name">Directory grade</p>
-      <h1 id="headline"></h1>
-      <p class="sub" id="sub"></p>
+<div class="spread">
+  <header>
+    <p class="name">Directory Grade</p>
+    <h1 id="headline"></h1>
+    <p class="sub">Medicare wants health plans to publish a letter grade for their doctor directories. Being in the network counts for 40 of 100 points, so other correct details can cover for it.</p>
+    <div class="verdict" aria-live="polite">
+      <div class="card"><b id="letter"></b><span id="points"></span></div>
+      <div class="works"><b id="works"></b><span>of these 100 listings would work for a patient</span></div>
     </div>
-    <div class="grade" aria-live="polite"><b id="letter"></b><span id="points"></span></div>
-  </div>
-</header>
-<main class="wrap">
-  <section>
-    <h2>Set how much of the directory is right</h2>
-    <p>Starting in 2028, Medicare Advantage plans would have to score their own directories. This uses the formula in the October 2026 proposal. It is not final and may change.</p>
+    <h2>Change how much is right</h2>
     <div class="sets" id="sets"></div>
-    <p class="use" id="use"></p>
+  </header>
+  <section class="page" aria-label="100 invented directory listings">
+    <div class="book" id="book" aria-hidden="true"></div>
+    <p class="note"><span class="wide">A long stroke through a listing means out of network. Black type means a patient could use it: the doctor is in the network, takes new patients and has the right phone and address.</span><span class="narrow">A name is crossed out if the doctor is out of network, is not taking new patients or has the wrong phone or address.</span> The names are invented and the errors are spread evenly.</p>
   </section>
+</div>
+<main>
+  <p class="rule">Starting in 2028, Medicare Advantage plans would have to score their own directories. This uses the formula in the October 2026 proposal. It is not final and may change.</p>
   <section>
     <h2 id="gaphead"></h2>
-    <p id="gaptext"></p>
-    <div class="tabs" id="tabs" role="group" aria-label="Group by"></div>
-    <div id="bars"></div>
-    <p class="small">Share of clinicians whose Medicare listing and registry entry have no ZIP code in common. A mismatch means the two lists disagree. It does not say which one is wrong.</p>
+    <div>
+      <p id="gaptext"></p>
+      <div class="tabs" id="tabs" role="group" aria-label="Group by"></div>
+      <div id="bars"></div>
+      <p class="small">Share of clinicians whose Medicare listing and registry entry have no ZIP code in common. A mismatch means the two lists disagree. It does not say which one is wrong.</p>
+    </div>
   </section>
   <section>
     <h2>Who to call first</h2>
-    <p>A plan cannot call every office. This puts the listings with the most in doubt at the top, using the proposal's weights.</p>
-    <p class="calls"><label for="calls">Calls you can make <span id="callsn"></span></label><input type="range" id="calls" min="0" max="60" value="15"></p>
-    <p class="use" id="covered"></p>
-    <ol id="list"></ol>
-    <p class="acts"><label>Load results from the checker <input type="file" id="file" accept=".json"></label></p>
-    <p class="small" id="said" role="status">These 60 listings are invented. The project includes a script that checks a real directory against the registry.</p>
+    <div>
+      <p>A plan cannot call every office. This puts the listings with the most in doubt at the top, using the proposal's weights.</p>
+      <p class="calls"><label for="calls">Calls you can make <span id="callsn"></span></label><input type="range" id="calls" min="0" max="60" value="15"></p>
+      <p class="use" id="covered"></p>
+      <ol id="list"></ol>
+      <p class="acts"><label>Load results from the checker <input type="file" id="file" accept=".json"></label></p>
+      <p class="small" id="said" role="status">These 60 listings are invented. The project includes a script that checks a real directory against the registry.</p>
+    </div>
   </section>
   <footer>
     <p>Formula: <a href="https://public-inspection.federalregister.gov/2026-21420.pdf">CMS-4214-P</a>, proposed § 422.123(d). Listings: the CMS <a href="https://data.cms.gov/provider-data/dataset/mj5m-pzi6">Doctors and Clinicians file</a> of December 4, 2026 and the <a href="https://download.cms.gov/nppes/NPI_Files.html">NPPES registry file</a> of December 13, 2026. Only totals are shown here. No clinician is named.</p>

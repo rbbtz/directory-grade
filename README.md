@@ -4,7 +4,7 @@
 
 **[Open the live demo](https://rbbtz.github.io/directory-grade/)**
 
-![A large letter A beside the headline, with sliders for each part of the grade](docs/screenshot.png)
+![A yellow phone book page with a quarter of the listings crossed out in blue pen, beside a large letter A](docs/screenshot.png)
 
 ---
 
@@ -60,6 +60,10 @@ Load `results.json` on the page to see the call list.
 - [`src/grade.js`](src/grade.js) holds the formula. A test reproduces the worked example in the proposal: 73 percent, a C.
 - [`sql/agreement.sql`](sql/agreement.sql) holds the comparison. A clinician counts as a match when any of their Medicare offices matches any of their registry offices, so the figures lean toward agreement. The registry's second office file is included.
 - The call list ranks by the proposal's weights. An old registry entry counts for half, because the registry may be the one that is wrong.
+
+## Why it looks this way
+
+The page is a phone book corrected in ballpoint. It shows 100 invented listings beside the letter grade, so the gap between the two is plain: the grade is an A while a quarter of the page is crossed out. The typeface is Public Sans, which the US government made for its own sites.
 
 ## Limits
 
