@@ -45,6 +45,8 @@ A mismatch does not say which list is wrong. It says that checking one against t
 |---|---|
 | Grade | The proposed formula with every weight adjustable by accuracy |
 | Usable listings | The share a patient could act on, which the grade does not show |
+| How sure is the grade | A score from 200 calls is a range. This shows it, and how many calls would settle the letter |
+| Yearly check | Finds errors that need no phone call, then draws the sample |
 | Agreement data | Where a registry check is least reliable |
 | Call list | Puts the most doubtful listings first |
 | [`check_directory.py`](scripts/check_directory.py) | Checks a real directory against the live registry, with no key and no extra packages |
@@ -54,6 +56,8 @@ python3 scripts/check_directory.py directory.csv results.json
 ```
 
 Load `results.json` on the page to see the call list.
+
+**The yearly check** takes a directory as a CSV. It finds provider numbers that cannot be real, PO boxes listed as offices, incomplete phone numbers, phone numbers shared by many offices, repeats and listings past 90 days. Then it draws a random sample with 35 percent in mental health and substance use care, as the proposal asks. The file stays in the browser.
 
 ## How it works
 
@@ -69,6 +73,8 @@ The page is a phone book corrected in ballpoint. It shows 100 invented listings 
 
 - **The rule is a proposal.** Weights and methods may change.
 - A registry check cannot tell whether a doctor takes a plan or new patients. Only the office or the plan's own records can.
+- The range around the score assumes a simple random sample and uses the accuracy you set. Treat it as a planning figure.
+- Which listings count as mental health care is read from the specialty name.
 - Address matching compares the street number and ZIP code. It can miss the same building written two ways, which is why the headline figure uses the ZIP code alone.
 - The usable share assumes errors fall evenly. Real errors cluster.
 - The ranking has not been tested against real phone calls.

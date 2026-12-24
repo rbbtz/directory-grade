@@ -31,6 +31,25 @@
 <main>
   <p class="rule">Starting in 2028, Medicare Advantage plans would have to score their own directories. This uses the formula in the October 2026 proposal. It is not final and may change.</p>
   <section>
+    <h2>How sure can you be of the grade?</h2>
+    <div>
+      <p class="calls"><label for="checks">Listings you check by hand <span id="checksn"></span></label><input type="range" id="checks" min="20" max="1500" step="10" value="200"></p>
+      <p class="answer" id="sure" aria-live="polite"></p>
+      <div class="scale" id="scale" role="img"></div>
+      <p class="small">The score comes from a sample, so the true score can sit on either side of it. This uses the accuracy set in the sliders above and a cautious 95 percent range.</p>
+    </div>
+  </section>
+  <section>
+    <h2>Run the yearly check</h2>
+    <div>
+      <p>Choose your directory as a CSV with an NPI column. The page finds what needs no phone call, then draws a fair sample for the rest. The proposal gives 35 percent of the sample to mental health and substance use care. The file stays in your browser.</p>
+      <p class="acts"><label class="btn">Choose your directory<input type="file" id="mine" accept=".csv,.tsv"></label> <button type="button" id="try">Try an example</button></p>
+      <p id="minesaid" role="status"></p>
+      <div id="found"></div>
+      <p class="acts" id="draws" hidden><button type="button" id="savesample">Download the sample</button> <button type="button" id="saveclean">Download the fixes</button></p>
+    </div>
+  </section>
+  <section>
     <h2 id="gaphead"></h2>
     <div>
       <p id="gaptext"></p>
@@ -58,6 +77,8 @@
 <script src="data/agreement.js"></script>
 <script src="data/sample.js"></script>
 <script src="src/grade.js"></script>
+<script src="data/directory.js"></script>
+<script src="src/audit.js"></script>
 <script src="src/app.js"></script>
 </body>
 </html>
