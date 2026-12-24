@@ -1,7 +1,7 @@
 {
   const $ = (id) => document.getElementById(id);
   const esc = (v) => String(v).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
-  const { PARTS, REASONS, score, usable, order } = Grade;
+  const { PARTS, REASONS, score, order } = Grade;
   const num = (n) => n.toLocaleString('en-US');
   const share = Object.fromEntries(PARTS.map((p) => [p.id, 1])); share.network = 0.75;
   const A = AGREEMENT;
@@ -11,13 +11,37 @@
   const HOT = new Set(['MARRIAGE AND FAMILY THERAPIST', 'MENTAL HEALTH COUNSELOR', 'CLINICAL SOCIAL WORKER', 'PSYCHIATRY']);
 
   const oneIn = (x) => { const n = Math.round(1 / x); return Math.abs(1 / n - x) < 0.006 ? `One in ${['', '', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'][n] || n}` : `${Math.round(x * 100)} percent of`; };
+
+  // One hundred invented listings. The same shuffle every time, so a slider only ever adds or removes marks.
+  const NAMES = 'Abbott Acosta Adler Ahmed Alvarez Amato Baird Banks Barros Bellamy Bishop Blum Bower Brandt Cabrera Calloway Carver Chan Cho Clement Conrad Corey Dalton Darby Desai Dietz Dolan Duarte Eaton Ellis Emery Estes Farley Fenn Flores Foss Frye Gage Garner Gibbs Goff Grady Gupta Hale Hardin Hewitt Hobbs Holt Hurley Ibarra Irwin Jain Jarvis Joyner Kane Kemp Kessler Khan Kirby Koch Lacey Landry Lin Lowell Lund Mabry Malik Marsh Mercer Moran Nash Neal Nolan Novak Oakes Ogden Orr Osman Page Park Patel Pike Platt Quinn Ramos Reyes Rhodes Roth Sadler Santos Shaw Singh Stark Tate Tran Vance Vega Walsh Whit York'.split(' ');
+  const KINDS = ['Family', 'Internal', 'Cardiology', 'Psychiatry', 'Dermatology', 'Pediatrics', 'Eye care'], STREETS = ['Elm', 'Mill', 'Court', 'Grove', 'High', 'Canal', 'Pearl', 'Union'];
+  let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  const shuffle = () => { const l = NAMES.map((_, i) => i); for (let i = 99; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return l; };
+  const turn = Object.fromEntries(PARTS.map((p) => [p.id, shuffle()]));
+  const book = NAMES.map((n, i) => ({ name: `${n} ${'ABCDEGHJKLMNPRST'[i * 7 % 16]}`, kind: KINDS[(i * 5) % 7], street: `${12 + ((i * 37) % 180)} ${STREETS[(i * 3) % 8]} St`, phone: `555-01${String(i).padStart(2, '0')}` }));
+
+  // Errors in one detail fall evenly on listings that are otherwise right and otherwise wrong,
+  // which is what "independent" means, so the count of good listings is exact and not luck.
+  function marks() {
+    const bad = NAMES.map(() => new Set()); let good = new Set(NAMES.keys()), want = 100;
+    for (const id of ['network', 'phone', 'address', 'accepting', 'specialty']) {
+      const errors = Math.round((1 - share[id]) * 100); want *= share[id];
+      const fromGood = id === 'specialty' ? Math.round((errors * good.size) / 100) : good.size - Math.round(want);
+      const inGood = turn[id].filter((i) => good.has(i)).slice(0, fromGood), inBad = turn[id].filter((i) => !good.has(i)).slice(0, Math.max(0, errors - fromGood));
+      for (const i of [...inGood, ...inBad]) bad[i].add(id);
+      if (id !== 'specialty') good = new Set([...good].filter((i) => !bad[i].has(id)));
+    }
+    return { bad, good };
+  }
+
   function grade() {
     const s = score(share), out = 1 - share.network, others = PARTS.every((p) => p.id === 'network' || share[p.id] === 1);
     $('letter').textContent = s.letter; $('points').textContent = `${s.rounded} out of 100`;
     $('headline').textContent = others && out > 0 ? `${oneIn(out)} listed doctors could be out of network and the directory would ${s.letter === 'A' ? 'still get an A' : `get ${s.letter === 'F' || s.letter === 'E' ? 'an' : 'a'} ${s.letter}`}.` : `This directory would get ${'AEF'.includes(s.letter) ? 'an' : 'a'} ${s.letter}.`;
-    $('sub').textContent = 'Medicare wants health plans to publish a letter grade for their doctor directories. Being in the network counts for 40 of 100 points, so other correct details can cover for it.';
-    const u = Math.round(usable(share) * 100);
-    $('use').textContent = `A patient needs a doctor who is in the network, reachable by phone, at the listed address and taking new patients. If errors are spread evenly, about ${u} percent of these listings would pass all four.`;
+    const { bad, good } = marks();
+    $('works').textContent = good.size;
+    const cut = (on, text, cls = '') => `<span class="${cls}${on ? ' cut' : ''}">${text}</span>`;
+    $('book').innerHTML = book.map((l, i) => `<div class="${good.has(i) ? 'ok' : ''}${bad[i].has('network') ? ' out' : ''}"><b>${l.name}</b>${cut(bad[i].has('specialty'), l.kind, 'kind')}${cut(bad[i].has('address'), l.street, 'street')}${cut(bad[i].has('phone'), l.phone, 'phone')}${bad[i].has('accepting') ? '<em>full</em>' : ''}</div>`).join('');
   }
   $('sets').innerHTML = PARTS.map((p) => `<div><label for="g-${p.id}"><span>${p.name} <small>${+(p.weight * 100).toFixed(1)} points</small></span><span id="n-${p.id}">${Math.round(share[p.id] * 100)}%</span></label><input type="range" id="g-${p.id}" data-p="${p.id}" min="0" max="100" value="${share[p.id] * 100}"></div>`).join('');
   $('sets').oninput = (e) => { const p = e.target.dataset.p; share[p] = e.target.value / 100; $(`n-${p}`).textContent = `${e.target.value}%`; grade(); };
@@ -32,7 +56,7 @@
     else if (group === 'state') rows = [...A.state.slice(0, 8), ...A.state.slice(-8)].map((r) => [r[0], r[2] / r[1], r[0] === 'NY']);
     else rows = [...A.updated].reverse().map((r) => [`Updated ${r[0]}`, r[2] / r[1], false]);
     $('bars').innerHTML = rows.map(([t, v, hot]) => `<div class="bar${hot ? ' hot' : ''}"><span>${esc(t)}</span><span><i style="width:${v * 100}%"></i></span><b>${Math.round(v * 100)}%</b></div>`).join('')
-      + (group === 'spec' ? '<p class="small">Orange marks mental health care.</p>' : group === 'state' ? '<p class="small">The eight highest and eight lowest. Orange marks New York.</p>' : '');
+      + (group === 'spec' ? '<p class="small">Blue marks mental health care.</p>' : group === 'state' ? '<p class="small">The eight highest and eight lowest. Blue marks New York.</p>' : '');
   }
   $('tabs').onclick = (e) => { if (e.target.dataset.g) { group = e.target.dataset.g; bars(); } };
 
