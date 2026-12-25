@@ -56,7 +56,7 @@
     else if (group === 'state') rows = [...A.state.slice(0, 8), ...A.state.slice(-8)].map((r) => [r[0], r[2] / r[1], r[0] === 'NY']);
     else rows = [...A.updated].reverse().map((r) => [`Updated ${r[0]}`, r[2] / r[1], false]);
     $('bars').innerHTML = rows.map(([t, v, hot]) => `<div class="bar${hot ? ' hot' : ''}"><span>${esc(t)}</span><span><i style="width:${v * 100}%"></i></span><b>${Math.round(v * 100)}%</b></div>`).join('')
-      + (group === 'spec' ? '<p class="small">Blue marks mental health care.</p>' : group === 'state' ? '<p class="small">The eight highest and eight lowest. Blue marks New York.</p>' : '');
+      + (group === 'spec' ? '<p class="small">Green marks mental health care.</p>' : group === 'state' ? '<p class="small">The eight highest and eight lowest. Green marks New York.</p>' : '');
   }
   $('tabs').onclick = (e) => { if (e.target.dataset.g) { group = e.target.dataset.g; bars(); } };
 

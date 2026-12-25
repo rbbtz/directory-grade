@@ -1,5 +1,5 @@
 /* A phone book page, corrected in ballpoint. Public Sans is the typeface the US government made for its own sites. */
-:root { --page: #ffd92e; --ink: #000; --soft: #55524a; --pen: #1d3fc4; --rule: #d5d3cb; color-scheme: light; }
+:root { --page: #f5ecc2; --ink: #253122; --soft: #55604f; --pen: #437742; --rule: #c9cfc4; color-scheme: light; }
 * { box-sizing: border-box; min-width: 0; }
 body { margin: 0; background: #fff; color: var(--ink); overflow-x: clip; font: 400 17px/1.5 "Public Sans", system-ui, sans-serif; }
 h1, h2, p, ol { margin: 0; padding: 0; }
@@ -24,31 +24,31 @@ h1 { font-size: clamp(31px, 3.4vw, 50px); line-height: 1.04; margin: clamp(18px,
 input[type=range] { width: 100%; height: 44px; accent-color: var(--ink); display: block; margin: 0; }
 
 .page { background: var(--page); padding: 20px clamp(16px, 2.4vw, 34px) 26px; }
-.book { columns: 4 170px; column-gap: 20px; column-rule: 1px solid #000; font: 400 14.5px/1.22 "Archivo Narrow", "Arial Narrow", sans-serif; }
-.book div { break-inside: avoid; padding: 0 0 7px; color: #6f5f0c; display: grid; grid-template-columns: 1fr auto; position: relative; }
+.book { columns: 4 170px; column-gap: 20px; column-rule: 1px solid #253122; font: 400 14.5px/1.22 "Archivo Narrow", "Arial Narrow", sans-serif; }
+.book div { break-inside: avoid; padding: 0 0 7px; color: #55604f; display: grid; grid-template-columns: 1fr auto; position: relative; }
 .book b { font-weight: 700; } .book .kind { text-align: right; } .book .phone { text-align: right; font-variant-numeric: tabular-nums; }
-.book .ok { color: #000; } .book em { font-style: normal; font-weight: 700; color: var(--pen); grid-column: 1 / -1; text-align: right; }
+.book .ok { color: #253122; } .book em { font-style: normal; font-weight: 700; color: var(--pen); grid-column: 1 / -1; text-align: right; }
 .book .cut { text-decoration: line-through 2px var(--pen); }
 .book .out::after { content: ""; position: absolute; left: -3px; right: -3px; top: 6px; bottom: 11px; background: linear-gradient(to bottom right, transparent calc(50% - 1.4px), var(--pen) calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1.4px)); }
 .book .out:nth-child(3n)::after { transform: scaleY(-1); } .book .out:nth-child(3n+1)::after { top: 12px; bottom: 15px; }
 .narrow { display: none; }
-.note { font-size: 14.5px; max-width: 78ch; margin-top: 14px; border-top: 1px solid #000; padding-top: 10px; }
+.note { font-size: 14.5px; max-width: 78ch; margin-top: 14px; border-top: 1px solid #253122; padding-top: 10px; }
 
 main { padding-inline: clamp(16px, 3vw, 44px); max-width: 1500px; }
 .rule { padding-top: 24px; max-width: 78ch; }
-main section { display: grid; grid-template-columns: 1fr 2.1fr; gap: 10px 56px; border-top: 4px solid #000; margin-top: 36px; padding-top: 18px; align-items: start; } main section p { max-width: 74ch; }
-.tabs { display: flex; flex-wrap: wrap; gap: 0 26px; margin: 18px 0 8px; } .tabs button { min-height: 46px; border: 0; border-bottom: 4px solid transparent; background: none; padding: 0; } .tabs button[aria-pressed=true] { border-color: #000; font-weight: 600; }
-.bar { display: grid; grid-template-columns: minmax(8em, 14em) 1fr 3.2em; gap: 14px; align-items: center; border-top: 1px solid var(--rule); padding: 5px 0; line-height: 1.2; } .bar i { display: block; height: 18px; background: #000; } .bar.hot i { background: var(--pen); } .bar.hot b { color: var(--pen); } .bar b { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+main section { display: grid; grid-template-columns: 1fr 2.1fr; gap: 10px 56px; border-top: 4px solid #253122; margin-top: 36px; padding-top: 18px; align-items: start; } main section p { max-width: 74ch; }
+.tabs { display: flex; flex-wrap: wrap; gap: 0 26px; margin: 18px 0 8px; } .tabs button { min-height: 46px; border: 0; border-bottom: 4px solid transparent; background: none; padding: 0; } .tabs button[aria-pressed=true] { border-color: #253122; font-weight: 600; }
+.bar { display: grid; grid-template-columns: minmax(8em, 14em) 1fr 3.2em; gap: 14px; align-items: center; border-top: 1px solid var(--rule); padding: 5px 0; line-height: 1.2; } .bar i { display: block; height: 18px; background: #253122; } .bar.hot i { background: var(--pen); } .bar.hot b { color: var(--pen); } .bar b { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
 .small { font-size: 14px; color: var(--soft); margin-top: 10px; }
 .calls { margin-top: 18px; } .calls label { font-weight: 600; } .use { font-weight: 600; }
-#list { list-style: none; margin-top: 18px; columns: 3 200px; column-gap: 24px; column-rule: 1px solid #000; font: 400 16px/1.28 "Archivo Narrow", "Arial Narrow", sans-serif; }
+#list { list-style: none; margin-top: 18px; columns: 3 200px; column-gap: 24px; column-rule: 1px solid #253122; font: 400 16px/1.28 "Archivo Narrow", "Arial Narrow", sans-serif; }
 #list li { break-inside: avoid; padding: 0 8px 11px; } #list li.on strong { background: var(--page); box-shadow: -4px 0 var(--page), 4px 0 var(--page); } #list li:not(.on) { color: var(--soft); }
 #list strong { font-weight: 700; } #list span { display: block; }
 .acts { margin-top: 16px; } .acts label { font-weight: 600; } .acts input { display: block; margin-top: 6px; font-weight: 400; max-width: 100%; }
-.answer { font-size: 22px; line-height: 1.3; font-weight: 600; letter-spacing: -.015em; margin: 8px 0 14px; } .scale { position: relative; height: 58px; } .scale span { position: absolute; top: 0; height: 40px; border-left: 1px solid #000; padding: 3px 7px; font-weight: 900; background: #f1efe6; } .scale span:nth-child(6) { border-right: 1px solid #000; } .scale i { position: absolute; top: 26px; height: 14px; background: var(--pen); } .scale b { position: absolute; top: 20px; width: 4px; height: 26px; margin-left: -2px; background: #000; }
-.acts { display: flex; flex-wrap: wrap; gap: 10px; } .acts button, .btn { min-height: 48px; padding: 0 20px; border: 2px solid #000; background: none; font-weight: 600; display: inline-flex; align-items: center; } .acts .btn { background: #000; color: #fff; position: relative; } .btn input { position: absolute; inset: 0; opacity: 0; width: 100%; cursor: pointer; margin: 0; } .btn:focus-within { outline: 3px solid var(--pen); outline-offset: 2px; } #minesaid { font-weight: 600; margin-top: 10px; }
+.answer { font-size: 22px; line-height: 1.3; font-weight: 600; letter-spacing: -.015em; margin: 8px 0 14px; } .scale { position: relative; height: 58px; } .scale span { position: absolute; top: 0; height: 40px; border-left: 1px solid #253122; padding: 3px 7px; font-weight: 900; background: #edefe8; } .scale span:nth-child(6) { border-right: 1px solid #253122; } .scale i { position: absolute; top: 26px; height: 14px; background: var(--pen); } .scale b { position: absolute; top: 20px; width: 4px; height: 26px; margin-left: -2px; background: #253122; }
+.acts { display: flex; flex-wrap: wrap; gap: 10px; } .acts button, .btn { min-height: 48px; padding: 0 20px; border: 2px solid #253122; background: none; font-weight: 600; display: inline-flex; align-items: center; } .acts .btn { background: #253122; color: #fff; position: relative; } .btn input { position: absolute; inset: 0; opacity: 0; width: 100%; cursor: pointer; margin: 0; } .btn:focus-within { outline: 3px solid var(--pen); outline-offset: 2px; } #minesaid { font-weight: 600; margin-top: 10px; }
 #found ul { list-style: none; margin: 0 0 14px; padding: 0; } #found li { display: grid; grid-template-columns: 3em 1fr; border-top: 1px solid var(--rule); padding: 9px 0; } #found li b { font-weight: 900; font-size: 20px; line-height: 1.25; color: var(--pen); } #found small { display: block; color: var(--soft); font-size: 14px; }
-footer { border-top: 1px solid #000; margin-top: 48px; padding: 16px 0 46px; font-size: 14px; color: var(--soft); } footer p { max-width: 95ch; margin-bottom: 8px; }
+footer { border-top: 1px solid #253122; margin-top: 48px; padding: 16px 0 46px; font-size: 14px; color: var(--soft); } footer p { max-width: 95ch; margin-bottom: 8px; }
 @media (max-width: 860px) {
   .spread, main section { grid-template-columns: 1fr; }
   header { position: static; } .verdict { align-items: start; } .verdict b { font-size: 104px; } .wide { display: none; }
@@ -57,3 +57,4 @@ footer { border-top: 1px solid #000; margin-top: 48px; padding: 16px 0 46px; fon
   .narrow { display: inline; }
   .bar { grid-template-columns: 8.4em 1fr 2.8em; gap: 10px; font-size: 15.5px; }
 }
+.spread { background: #f5ecc2; } .page { background: #a5c8d1; } .book div { color: #36453a; }

@@ -4,7 +4,7 @@
 
 **[Open the live demo](https://rbbtz.github.io/directory-grade/)**
 
-![A yellow phone book page with a quarter of the listings crossed out in blue pen, beside a large letter A](docs/screenshot.png)
+![A pale blue phone book page with a quarter of the listings crossed out in green pen, beside a large letter A](docs/screenshot.png)
 
 ---
 
@@ -68,6 +68,8 @@ Load `results.json` on the page to see the call list.
 ## Why it looks this way
 
 The page is a phone book corrected in ballpoint. It shows 100 invented listings beside the letter grade, so the gap between the two is plain: the grade is an A while a quarter of the page is crossed out. The typeface is Public Sans, which the US government made for its own sites.
+
+The colors come from one set in _A Dictionary of Color Combinations_, which Sanzo Wada began in the 1930s. Every project of mine uses the same set.
 
 ## Limits
 
